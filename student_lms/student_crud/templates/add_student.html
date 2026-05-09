@@ -1,0 +1,12 @@
+{% block content %}
+<h1 class "text-center mt-3".add_student></h1>
+<div class="container">
+<form action="" method = "POST">
+{% csrf_token %}
+{{form.as_p}}
+<button type="submit" class="btn btn-primary">add student</button>
+</form>
+</div>
+{% endblock content %}
+
+

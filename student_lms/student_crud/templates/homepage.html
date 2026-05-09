@@ -1,0 +1,35 @@
+{% extends "master.html" %} {% block title %} Student list {% endblock title %} {% block content %}
+
+<h1 class="text-center mt-3 mb-3">Students List</h1>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">S.No</th>
+      <th scope="col">Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Course</th>
+      <th scope="col">Enrolled</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for student in students %}
+    <tr>
+      <th scope="row">{{student.id}}</th>
+      <td>{{student.student_name}}</td>
+      <td>{{student.email}}</td>
+      <td>{{student.course}}</td>
+      <td>{{student.enrolled}}</td>
+    
+    <td>
+    <a href="{% url 'details' student.id %}" class="btn btn-primary " role="button" aria-disabled="true">view</a>
+    <a class="btn btn-success" role="button" aria-disabled="true">update</a>
+    <a href="{% url 'delete_student' student.id %}"class="btn btn-danger" role="button" aria-disabled="true">Delete</a>
+    
+    </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock content %}
+  
